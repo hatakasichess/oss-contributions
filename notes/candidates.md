@@ -28,3 +28,9 @@ https://github.com/harbor-framework/harbor/issues/4862 (open)
 
 - Read. The parser takes the first code fence, or everything from the first `{` to the last `}`. Extra text or a second object can break it.
 - Not taken: the expected format is undecided, and https://github.com/harbor-framework/harbor/pull/4240 changes the same area.
+
+## Inspect AI: scoring a multiple-choice log again marks answers incorrect
+
+https://github.com/UKGovernmentBEIS/inspect_ai/issues/6877 (open)
+
+- Read, not run. One pull request was closed without a merge (https://github.com/UKGovernmentBEIS/inspect_ai/pull/6887), and the design is still under discussion.
