@@ -18,6 +18,17 @@ A log of my contributions to open-source projects, mainly tools for evaluating l
 - Each entry links to the issue and the pull request and gives its real state: open, merged or closed.
 - Each entry says what I did myself and where I used coding agents.
 
+## Run the scripts
+
+Python 3.13 and `pytest`:
+
+```
+cd harbor-utf8
+python -m pytest
+```
+
+The pages above say what each of the other scripts needs.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
