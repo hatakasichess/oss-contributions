@@ -42,3 +42,5 @@ python code_page_effects.py path/to/terminal-bench
 | cp1254 | 28 garbled, 1 crash | 28 correct, 1 crash | 10 crash, 19 wrong bytes |
 
 So a fix for the reads alone would break all 29 tasks for the six agents.
+
+[Terminal-Bench 2](https://github.com/harbor-framework/terminal-bench-2) at commit `2fd12b8` has 3 such instructions. With cp1251 all 3 are garbled. If only the read is fixed, 2 crash and 1 gets wrong bytes.
