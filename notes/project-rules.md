@@ -13,3 +13,19 @@ Read on 2026-12-28 from each project's own guide. Rules change, so read the guid
 | [DeepEval](https://github.com/confident-ai/deepeval) | no rule found | |
 | [OpenHands benchmarks](https://github.com/OpenHands/benchmarks) | no rule found | |
 | [SWE-bench](https://github.com/SWE-bench/SWE-bench) | no contributing guide found | |
+
+## Pull requests from new contributors
+
+A new contributor is an author with no earlier merged pull request in the project. The numbers cover five short windows between 2026-10-20 and 2026-12-12, not the full history.
+
+| Project | Pull requests | Merged |
+|---|---|---|
+| Harbor | 162 | 35 |
+| lm-evaluation-harness | 100 | 4 |
+| DeepEval | 96 | 13 |
+| promptfoo | 78 | 20 |
+| Inspect AI | 53 | 26 |
+| mini-swe-agent | 18 | 0 |
+| Inspect Evals | 10 | 2 |
+
+Many of the merged Inspect AI requests only add an entry to a list in the docs. Requests that were still open when I counted are not counted as merged.
