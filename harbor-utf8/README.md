@@ -15,3 +15,14 @@ Harbor reads these files this way:
 - the simulated user's template and persona (`src/harbor/trial/simulated_user.py`)
 
 A task with `Σ` in it reaches the agent as `ОЈ` on a cp1251 system. In most cases there is no error, so the score depends on the computer that ran the benchmark.
+
+## Why fixing only the reads is wrong
+
+Six agents (DeerFlow, Eve, LangGraph, OpenClaw, OpenHands SDK, Strands) write the instruction to a file, also with the system encoding. The two mistakes cancel out:
+
+1. Read: bytes `CE A3` become the text `ОЈ`, which is wrong.
+2. Write: the text `ОЈ` becomes bytes `CE A3`, which is right again.
+
+If only step 1 is fixed, step 2 gets the real `Σ`. It does not exist in cp1251, so the write fails. Characters that do exist there, such as `—`, are written with the wrong bytes.
+
+`task.toml` has the same link: `harbor init`, `harbor tasks update`, the compiler and the Terminal-Bench mapper write it, and many commands read it.
