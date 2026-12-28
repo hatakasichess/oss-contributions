@@ -44,3 +44,20 @@ python code_page_effects.py path/to/terminal-bench
 So a fix for the reads alone would break all 29 tasks for the six agents.
 
 [Terminal-Bench 2](https://github.com/harbor-framework/terminal-bench-2) at commit `2fd12b8` has 3 such instructions. With cp1251 all 3 are garbled. If only the read is fixed, 2 crash and 1 gets wrong bytes.
+
+## Reproduction with Harbor's own code
+
+`compare_task_text.py` loads every task with Harbor's `Task` class and compares the text with the file. It needs Harbor's dependencies.
+
+```
+python compare_task_text.py path/to/harbor/src path/to/terminal-bench
+```
+
+Harbor `f507d64` on Windows 11:
+
+| System encoding | Same as file | Garbled | Not loaded |
+|---|---|---|---|
+| cp1251 | 188 | 28 | 1 |
+| UTF-8 (`PYTHONUTF8=1`) | 216 | 0 | 1 |
+
+The task that does not load is a template with an invalid name. It fails with both encodings.
