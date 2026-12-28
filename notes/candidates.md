@@ -34,3 +34,11 @@ https://github.com/harbor-framework/harbor/issues/4862 (open)
 https://github.com/UKGovernmentBEIS/inspect_ai/issues/6877 (open)
 
 - Read, not run. One pull request was closed without a merge (https://github.com/UKGovernmentBEIS/inspect_ai/pull/6887), and the design is still under discussion.
+
+## Already covered by someone else
+
+| Problem | Covered by |
+|---|---|
+| DeepEval loses context with several lines when a dataset is loaded again | https://github.com/confident-ai/deepeval/pull/2769 (open) |
+| mini-swe-agent: unclear behaviour when a command times out | https://github.com/SWE-agent/mini-swe-agent/pull/995 (open) |
+| promptfoo: METEOR score changes with a line break | see [promptfoo-meteor](../promptfoo-meteor/README.md) |
