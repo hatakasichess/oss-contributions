@@ -19,3 +19,10 @@ Longer answers lose little. Short answers are affected most.
 
 - `meteor.ts` from promptfoo commit `15b41af`, Node 24.14.0, `natural` 8.2.6.
 - The scoring code is unchanged. Import paths got a `.ts` ending so that Node can load the file alone, and two helper modules (`invariant` and `optionalPackage`) were replaced with short stand-ins.
+
+## Existing pull requests
+
+Open on 2026-12-29:
+
+- https://github.com/promptfoo/promptfoo/pull/10230 trims whitespace before splitting
+- https://github.com/promptfoo/promptfoo/pull/9759 scores empty output as zero
