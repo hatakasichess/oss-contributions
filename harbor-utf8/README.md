@@ -61,3 +61,11 @@ Harbor `f507d64` on Windows 11:
 | UTF-8 (`PYTHONUTF8=1`) | 216 | 0 | 1 |
 
 The task that does not load is a template with an invalid name. It fails with both encodings.
+
+## The local fix
+
+One rule: task files, prompt templates and the instruction file staged for an agent are always read and written as UTF-8.
+
+- 32 source files changed. The change adds `encoding="utf-8"` to the calls that read or write these files, plus line wrapping by the formatter.
+- 12 new tests. They make cp1252 the default for `read_text` and `write_text`, so the Windows bug also shows on Linux.
+- Harbor already does this in one place: `src/harbor/hosted/preflight.py` reads `task.toml` as UTF-8.
