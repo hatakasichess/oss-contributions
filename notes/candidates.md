@@ -15,3 +15,16 @@ https://github.com/OpenHands/benchmarks/issues/791 (open)
 https://github.com/OpenHands/benchmarks/issues/795 (open)
 
 - Read, not run. The person who reported it offers the fix, so it is theirs to do.
+
+## Harbor: Docker allows extra swap above the memory limit
+
+https://github.com/harbor-framework/harbor/issues/5054 (open)
+
+- Read, not run. The maintainers have not said which behaviour they want, so a pull request would be a guess.
+
+## Harbor: judge response with `<think>` or several JSON objects
+
+https://github.com/harbor-framework/harbor/issues/4862 (open)
+
+- Read. The parser takes the first code fence, or everything from the first `{` to the last `}`. Extra text or a second object can break it.
+- Not taken: the expected format is undecided, and https://github.com/harbor-framework/harbor/pull/4240 changes the same area.
