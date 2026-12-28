@@ -26,3 +26,19 @@ Six agents (DeerFlow, Eve, LangGraph, OpenClaw, OpenHands SDK, Strands) write th
 If only step 1 is fixed, step 2 gets the real `Σ`. It does not exist in cp1251, so the write fails. Characters that do exist there, such as `—`, are written with the wrong bytes.
 
 `task.toml` has the same link: `harbor init`, `harbor tasks update`, the compiler and the Terminal-Bench mapper write it, and many commands read it.
+
+## Effect on real tasks
+
+[Terminal-Bench](https://github.com/harbor-framework/terminal-bench) at commit `9b10a68` has 29 instructions with non-ASCII characters.
+
+```
+python code_page_effects.py path/to/terminal-bench
+```
+
+| Code page | Read | Read, then write a copy | Copy if only the read is fixed |
+|---|---|---|---|
+| cp1251 | 29 garbled | 29 correct | 12 crash, 17 wrong bytes |
+| cp1252 | 28 garbled, 1 crash | 28 correct, 1 crash | 10 crash, 19 wrong bytes |
+| cp1254 | 28 garbled, 1 crash | 28 correct, 1 crash | 10 crash, 19 wrong bytes |
+
+So a fix for the reads alone would break all 29 tasks for the six agents.
