@@ -74,3 +74,18 @@ One rule: task files, prompt templates and the instruction file staged for an ag
 |---|---|---|---|
 | before the fix | 188 | 28 | 1 |
 | after the fix | 216 | 0 | 1 |
+
+## Checks
+
+### Windows
+
+| Check | Result |
+|---|---|
+| New tests without the fix | 12 of 12 fail |
+| New tests with the fix | 12 of 12 pass |
+| Harbor's Windows test selection from its CI | 18961 passed, 787 skipped, 386 failed, 3 errors |
+| The files with those failures, on the original code | the same 389 tests fail |
+| `ruff check` and `ruff format --check` | clean |
+| `ty check` | 103 diagnostics before and after |
+
+365 of the 389 failures happen because this computer does not allow symbolic links. `litellm` was 1.92.2 instead of the locked 1.93.0, which has no ready Windows build.
