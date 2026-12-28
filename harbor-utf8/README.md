@@ -89,3 +89,15 @@ One rule: task files, prompt templates and the instruction file staged for an ag
 | `ty check` | 103 diagnostics before and after |
 
 365 of the 389 failures happen because this computer does not allow symbolic links. `litellm` was 1.92.2 instead of the locked 1.93.0, which has no ready Windows build.
+
+### Linux
+
+Docker with Python 3.13. GPU packages were left out.
+
+| Check | Result |
+|---|---|
+| The files that failed on Windows, plus the new tests | 2317 passed, 303 skipped, 10 failed |
+| The files with those 10 failures, with all optional packages, original code | 182 of 182 pass |
+| The same files with the fix | 182 of 182 pass |
+
+The 10 failures came from missing Mosaic and Snowflake packages in the first container.
