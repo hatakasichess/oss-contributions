@@ -101,3 +101,15 @@ Docker with Python 3.13. GPU packages were left out.
 | The same files with the fix | 182 of 182 pass |
 
 The 10 failures came from missing Mosaic and Snowflake packages in the first container.
+
+## Limits
+
+- No real agent run with a model was done.
+- The full Linux test suite did not finish: Docker stopped responding during the run. Only the files listed above were checked on Linux.
+- Two parts that the Windows run leaves out were not run: `test_full_task_mapping` and `test_agent_install_execution.py`.
+- After the fix, a task file saved in an old Windows encoding with non-ASCII characters no longer loads until it is saved as UTF-8. TOML requires UTF-8, and such files already fail on a UTF-8 system.
+- README files, job configs, agent configs and logs still use the system encoding.
+
+## Who did what
+
+I chose this bug from a list of candidates and decided to keep the full fix. Claude Code found the bug, wrote the fix, the tests and these scripts, ran the checks and wrote this page.
