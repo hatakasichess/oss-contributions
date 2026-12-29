@@ -38,4 +38,4 @@ Not checked: a full build, and PyTorch's own lint command.
 
 ## Why it is not submitted
 
-PyTorch closes a pull request automatically if its issue does not have the label `actionable`. This issue does not have it yet. A contributor agreement (CLA) must also be signed.
+PyTorch closes a pull request automatically if its issue does not have the label `actionable`. This issue did not have it on 2026-12-30, so I [asked for it](https://github.com/pytorch/pytorch/issues/207738#issuecomment-8199963672) on that day. A contributor agreement (CLA) must also be signed.

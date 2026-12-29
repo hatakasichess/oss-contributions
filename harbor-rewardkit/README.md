@@ -1,6 +1,6 @@
 # Harbor rewardkit: one broken file stops the grading
 
-**State:** the fix is prepared on a local branch and is **not submitted**. No issue or pull request exists for it.
+**State:** the fix is in a [pull request](https://github.com/harbor-framework/harbor/pull/5085), opened on 2026-12-30. It is not merged.
 
 `rewardkit` is Harbor's package for grading the work of a coding agent. The code below is from commit `421c5f1` (rewardkit 0.2.4).
 
