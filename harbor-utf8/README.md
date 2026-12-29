@@ -1,6 +1,6 @@
 # Harbor: task files read with the system encoding
 
-**State:** a fix was prepared and tested locally. It was not submitted to Harbor and is not merged.
+**State:** the fix is in a [pull request](https://github.com/harbor-framework/harbor/pull/5076), opened on 2026-12-29. It is under review and not merged.
 
 [Harbor](https://github.com/harbor-framework/harbor) runs coding agents on benchmarks such as Terminal-Bench. The code below is from commit `f507d64` (v0.32.0).
 
@@ -62,7 +62,7 @@ Harbor `f507d64` on Windows 11:
 
 The task that does not load is a template with an invalid name. It fails with both encodings.
 
-## The local fix
+## The fix
 
 One rule: task files, prompt templates and the instruction file staged for an agent are always read and written as UTF-8.
 

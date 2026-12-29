@@ -2,13 +2,13 @@
 
 A log of my contributions to open-source projects, mainly tools for evaluating language models and coding agents.
 
-**Status:** No contributions have been submitted or merged yet. One fix, for Harbor, was prepared and tested locally. It was not submitted to Harbor.
+**Status:** One pull request is open and under review: [harbor-framework/harbor#5076](https://github.com/harbor-framework/harbor/pull/5076). Nothing has been merged yet.
 
 ## Work so far
 
 | Project | Problem | State |
 |---|---|---|
-| [Harbor](harbor-utf8/README.md) | Task text is garbled on Windows | fix prepared and tested locally, not submitted, not merged |
+| [Harbor](harbor-utf8/README.md) | Task text is garbled on Windows | [pull request](https://github.com/harbor-framework/harbor/pull/5076) opened on 2026-12-29, under review, not merged |
 | [promptfoo](promptfoo-meteor/README.md) | METEOR score changes with a line break | reproduced only, others have open pull requests |
 
 [Issues I looked at](notes/candidates.md) and [contribution rules](notes/project-rules.md) show how I chose.
