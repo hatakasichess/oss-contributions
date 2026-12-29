@@ -1,6 +1,6 @@
 # Issues I looked at
 
-Checked on 2026-12-28, states refreshed on 2026-12-29. "Reproduced" means the code was run. "Read" means only the code or the discussion was read. I did not post anything in these projects.
+Checked on 2026-12-28, states refreshed on 2026-12-29. "Reproduced" means the code was run. "Read" means only the code or the discussion was read. I did not comment on these issues.
 
 ## OpenHands benchmarks: errored instances missing from reports
 
