@@ -66,8 +66,8 @@ The task that does not load is a template with an invalid name. It fails with bo
 
 One rule: task files, prompt templates and the instruction file staged for an agent are always read and written as UTF-8.
 
-- 37 source files changed, in two commits. The change adds `encoding="utf-8"` to the calls that read or write these files, plus line wrapping by the formatter.
-- 22 new tests. They make cp1252 the default for `read_text` and `write_text`, so the Windows bug also shows on Linux.
+- 37 source files changed, in three commits. The change adds `encoding="utf-8"` to the calls that read or write these files, plus line wrapping by the formatter.
+- 23 new tests. They make cp1252 the default for `read_text` and `write_text`, so the Windows bug also shows on Linux.
 - Harbor already does this in one place: `src/harbor/hosted/preflight.py` reads `task.toml` as UTF-8.
 
 | Harbor code, cp1251 system | Same as file | Garbled | Not loaded |
@@ -83,16 +83,18 @@ An automated review in the pull request made three remarks. All three were real,
 - The task viewer still read step instructions and file previews with the system encoding.
 - `harbor check` and `harbor analyze` still read their prompts that way. Rubrics and `harbor exec` configs had the same problem.
 
+The review then found a mistake in the second commit. A config saved on Windows with `harbor exec --print-config > file` no longer loaded if it had non-ASCII characters, because the shell output uses the system encoding. The third commit prints these characters as JSON escapes.
+
 ## Checks
 
-The Windows test selection and the Linux runs below were done for the first commit. The second commit was checked on Windows with the related tests: 1813 passed, 68 skipped, 53 failed. The same 53 fail without the second commit.
+The Windows test selection and the Linux runs below were done for the first commit. The second commit was checked on Windows with the related tests: 1813 passed, 68 skipped, 53 failed. The same 53 fail without the second commit. For the third commit, the `exec` tests were run: 160 passed, 1 skipped, 1 failed. The failing test is one of those 53.
 
 ### Windows
 
 | Check | Result |
 |---|---|
-| New tests without the fix | 22 of 22 fail |
-| New tests with the fix | 22 of 22 pass |
+| New tests without the fix | 23 of 23 fail |
+| New tests with the fix | 23 of 23 pass |
 | Harbor's Windows test selection from its CI | 18961 passed, 787 skipped, 386 failed, 3 errors |
 | The files with those failures, on the original code | the same 389 tests fail |
 | `ruff check` and `ruff format --check` | clean |
