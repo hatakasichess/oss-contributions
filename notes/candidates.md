@@ -35,6 +35,17 @@ https://github.com/UKGovernmentBEIS/inspect_ai/issues/6877 (open)
 
 - Read, not run. One pull request was closed without a merge (https://github.com/UKGovernmentBEIS/inspect_ai/pull/6887), and the design is still under discussion.
 
+## Second search, 2026-12-29
+
+Two bugs were chosen: [Harbor rewardkit](../harbor-rewardkit/README.md) and [PyTorch](../pytorch-rng-state/README.md). The others:
+
+| Project | What I checked | Result |
+|---|---|---|
+| Inspect AI | open issues with the `accepted` label | each one has a pull request, is claimed, is under discussion or belongs to a maintainer |
+| promptfoo | open issues, and the code of the text metrics and judges | no free bug found; `rouge-s` gives 0 for two equal one-word texts, but the metric counts pairs of words, so this is not clearly a bug |
+| doublestar (Go) | open pull requests | more than 20 are open, so another one would wait long |
+| lm-evaluation-harness | filters and a few tasks (read) | no clear bug found |
+
 ## Already covered by someone else
 
 | Problem | Covered by |

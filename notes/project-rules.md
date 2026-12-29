@@ -1,6 +1,6 @@
 # Contribution rules of evaluation projects
 
-Read on 2026-12-28 from each project's own guide. Rules change, so read the guide again before a pull request.
+Read on 2026-12-28 and 2026-12-29 from each project's own guide. Rules change, so read the guide again before a pull request.
 
 | Project | Code written with AI | Other rules |
 |---|---|---|
@@ -12,6 +12,7 @@ Read on 2026-12-28 from each project's own guide. Rules change, so read the guid
 | [mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent) | clean up verbose generated code | |
 | [DeepEval](https://github.com/confident-ai/deepeval) | no rule found | |
 | [OpenHands benchmarks](https://github.com/OpenHands/benchmarks) | no rule found | |
+| [PyTorch](https://github.com/pytorch/pytorch) | allowed, but AI text must be marked and a human writes the summary | the issue needs the `actionable` label or a maintainer's support, and a CLA must be signed |
 | [SWE-bench](https://github.com/SWE-bench/SWE-bench) | no contributing guide found | |
 
 ## Pull requests from new contributors
